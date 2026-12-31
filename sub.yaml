@@ -2,8 +2,32 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - 'localhost.ptlogin2.qq.com'
+  - '+.msftconnecttest.com'
+  - '+.msftncsi.com'
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
 proxies:
-- name: US-2
+- name: xQ-US-2
   type: hysteria
   server: 137.175.82.41
   port: 25672
@@ -14,7 +38,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-3
+- name: xQ-US-3
   type: hysteria
   server: 137.175.82.43
   port: 25672
@@ -25,7 +49,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-4
+- name: xQ-US-4
   type: hysteria
   server: 38.174.184.195
   port: 25674
@@ -36,7 +60,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-5
+- name: xQ-US-5
   type: hysteria
   server: 137.175.82.41
   port: 25674
@@ -47,7 +71,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-6
+- name: xQ-US-6
   type: hysteria
   server: 137.175.82.41
   port: 45678
@@ -58,7 +82,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-7
+- name: xQ-US-7
   type: hysteria
   server: 137.175.82.41
   port: 25673
@@ -69,7 +93,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-8
+- name: xQ-US-8
   type: hysteria
   server: 137.175.82.41
   port: 25671
@@ -80,7 +104,7 @@ proxies:
   udp: true
   alpn:
   - h3
-- name: US-9
+- name: xQ-US-9
   type: hysteria
   server: 204.202.24.21
   port: 35678
@@ -92,7 +116,7 @@ proxies:
   alpn:
   - h3
   sni: www.bing.com
-- name: FR-1
+- name: xQ-FR-1
   type: hysteria
   server: 62.210.70.191
   port: 33221
@@ -104,7 +128,7 @@ proxies:
   sni: bing.com
   alpn:
   - h3
-- name: FR-2
+- name: xQ-FR-2
   type: hysteria
   server: 62.210.70.191
   port: 24667
@@ -116,7 +140,7 @@ proxies:
   sni: bing.com
   alpn:
   - h3
-- name: FR-3
+- name: xQ-FR-3
   type: hysteria
   server: 163.172.117.163
   port: 36699
@@ -128,21 +152,21 @@ proxies:
   sni: bing.com
   alpn:
   - h3
-- name: DE-1
+- name: xQ-DE-1
   type: ss
   server: 47.87.184.48
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
-- name: DE-2
+- name: xQ-DE-2
   type: ss
   server: 47.87.181.176
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
-- name: DE-3
+- name: xQ-DE-3
   type: vless
   server: 84.21.189.167
   port: 8443
@@ -153,183 +177,233 @@ proxies:
   skip-cert-verify: true
   xhttp-opts:
     path: /connect
-- name: NL-1
+- name: xQ-NL-1
   type: ss
   server: a-3f5364904830.cuivert.ir
   port: 443
   cipher: chacha20-ietf-poly1305
   password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
   udp: true
-- name: JP-1
+- name: xQ-JP-1
   type: socks5
   server: 103.248.150.66
   port: 42000
   udp: true
   username: paZFN3JA
   password: EGJDy5Kg
-- name: JP-2
+- name: xQ-JP-2
   type: socks5
   server: 103.248.150.50
   port: 42000
   udp: true
   username: paZFN3JA
   password: EGJDy5Kg
-- name: JP-3
+- name: xQ-JP-3
   type: socks5
   server: 103.248.150.166
   port: 42000
   udp: true
   username: x0dM1dTw
   password: ZWCdC3C1
-- name: JP-4
+- name: xQ-JP-4
   type: socks5
   server: 103.248.150.238
   port: 42000
   udp: true
   username: tB4vN7qP
   password: J5rM2xL9
-- name: SG-1
+- name: xQ-SG-1
   type: socks5
   server: 66.80.2.252
   port: 62000
   udp: true
   username: usereb7d
   password: c0a34a
-- name: TH-1
+- name: xQ-TH-1
   type: socks5
   server: 103.14.164.202
   port: 42000
   udp: true
   username: route164JIa2CBPxfy
   password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: TH-2
+- name: xQ-TH-2
   type: socks5
   server: 151.246.108.69
   port: 42000
   udp: true
   username: h87527jJ
   password: fAgE2jqK
-- name: TH-3
+- name: xQ-TH-3
   type: socks5
   server: 87.81.71.89
   port: 42000
   udp: true
   username: user9353
   password: KsIJdV2U
-- name: TH-4
+- name: xQ-TH-4
   type: socks5
   server: 131.143.142.68
   port: 62000
   udp: true
   username: 91X6zEp7
   password: 4bnDELxq
-- name: IN-1
+- name: xQ-IN-1
   type: socks5
   server: 202.160.174.83
   port: 1080
   udp: true
-- name: KR-1
+- name: xQ-KR-1
   type: socks5
   server: 183.106.215.208
   port: 1080
   udp: true
-- name: CA-1
+- name: xQ-CA-1
   type: socks5
   server: 70.38.101.182
   port: 40000
   udp: true
 proxy-groups:
 - name: US
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 20
+  timeout: 3000
+  lazy: false
+  proxies:
+  - US-HIGH
+  - US-LOW
+- name: US-HIGH
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - US-2
-  - US-3
-  - US-4
-  - US-5
-  - US-6
-  - US-7
-  - US-8
-  - US-9
+  - xQ-US-2
+  - xQ-US-3
+  - xQ-US-6
+  - xQ-US-7
+  - xQ-US-8
+- name: US-LOW
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
+  proxies:
+  - xQ-US-4
+  - xQ-US-5
+  - xQ-US-9
 - name: FR
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - FR-1
-  - FR-2
-  - FR-3
+  - xQ-FR-1
+  - xQ-FR-2
+  - xQ-FR-3
 - name: DE
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - DE-1
-  - DE-2
-  - DE-3
+  - xQ-DE-1
+  - xQ-DE-2
+  - xQ-DE-3
 - name: NL
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - NL-1
+  - xQ-NL-1
 - name: JP
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - JP-1
-  - JP-2
-  - JP-3
-  - JP-4
+  - xQ-JP-1
+  - xQ-JP-2
+  - xQ-JP-3
+  - xQ-JP-4
 - name: SG
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - SG-1
+  - xQ-SG-1
 - name: TH
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - TH-1
-  - TH-2
-  - TH-3
-  - TH-4
+  - xQ-TH-1
+  - xQ-TH-2
+  - xQ-TH-3
+  - xQ-TH-4
 - name: IN
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - IN-1
+  - xQ-IN-1
 - name: KR
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - KR-1
+  - xQ-KR-1
 - name: CA
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - CA-1
+  - xQ-CA-1
 - name: AUTO
   type: fallback
   url: http://www.gstatic.com/generate_204
-  interval: 180
+  interval: 20
+  timeout: 3000
+  lazy: false
   proxies:
   - US
   - FR

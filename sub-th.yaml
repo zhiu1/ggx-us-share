@@ -2,29 +2,53 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - 'localhost.ptlogin2.qq.com'
+  - '+.msftconnecttest.com'
+  - '+.msftncsi.com'
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
 proxies:
-- name: TH-1
+- name: xQ-TH-1
   type: socks5
   server: 103.14.164.202
   port: 42000
   udp: true
   username: route164JIa2CBPxfy
   password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: TH-2
+- name: xQ-TH-2
   type: socks5
   server: 151.246.108.69
   port: 42000
   udp: true
   username: h87527jJ
   password: fAgE2jqK
-- name: TH-3
+- name: xQ-TH-3
   type: socks5
   server: 87.81.71.89
   port: 42000
   udp: true
   username: user9353
   password: KsIJdV2U
-- name: TH-4
+- name: xQ-TH-4
   type: socks5
   server: 131.143.142.68
   port: 62000
@@ -35,12 +59,15 @@ proxy-groups:
 - name: PROXY
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 180
-  tolerance: 100
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
   proxies:
-  - TH-1
-  - TH-2
-  - TH-3
-  - TH-4
+  - xQ-TH-1
+  - xQ-TH-2
+  - xQ-TH-3
+  - xQ-TH-4
 rules:
 - MATCH,PROXY
