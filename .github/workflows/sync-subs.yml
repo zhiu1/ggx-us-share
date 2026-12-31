@@ -1,0 +1,25 @@
+name: sync-subs
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-subs.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download optimized subscriptions
+        run: |
+          for f in sub-ca.yaml sub-de.yaml sub-fr.yaml sub-in.yaml sub-jp.yaml sub-kr.yaml sub-nl.yaml sub-sg.yaml sub-th.yaml sub-us.yaml sub.yaml sr-us.txt; do
+            curl -fsSL --retry 3 --max-time 60 "https://xq-sub-share.pages.dev/$f" -o "$f"
+          done
+      - name: Commit and push
+        run: |
+          git config user.name 'xq-sync-bot'
+          git config user.email 'xq-sync-bot@users.noreply.github.com'
+          git add sub-*.yaml sub.yaml sr-us.txt
+          git diff --cached --quiet || git commit -m 'Tune subscriptions for smoother live streaming'
+          git push
