@@ -1,0 +1,53 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: FR-1
+  type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+- name: FR-2
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+- name: FR-3
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - FR-1
+  - FR-2
+  - FR-3
+rules:
+- MATCH,PROXY
