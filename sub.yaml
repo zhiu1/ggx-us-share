@@ -2,141 +2,358 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: warning
-
 proxies:
-- name: 'S4|🇺🇸US - udptoos.com'
-  password: 'null'
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 'S4|🇺🇸US - udptoos.com #2'
-  port: 25672
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
+- name: US-2
   type: hysteria
-  udp: true
-  up: 11
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 'S4|🇺🇸US - udptoos.com #3'
+  server: 137.175.82.41
   port: 25672
-  protocol: udp
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-3
+  type: hysteria
   server: 137.175.82.43
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 11
-- alpn:
-  - h3
+  port: 25672
   auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  name: 'S4|🇺🇸US - udptoos.com #4'
-  port: 25674
-  protocol: udp
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-4
+  type: hysteria
   server: 38.174.184.195
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  name: 'S4|🇺🇸US - udptoos.com #5'
   port: 25674
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
+  auth-str: dongtaiwang.com
   up: 20
-- alpn:
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
   - h3
+- name: US-5
+  type: hysteria
+  server: 137.175.82.41
+  port: 25674
   auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 'S4|🇺🇸US - udptoos.com #6'
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-6
+  type: hysteria
+  server: 137.175.82.41
   port: 45678
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
+  auth-str: dongtaiwang.com
   up: 11
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 50
-  name: 'S4|🇺🇸US - udptoos.com #7'
-  port: 25673
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 10
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
   down: 55
-  name: 'S4|🇺🇸US - udptoos.com #8'
-  port: 25671
-  protocol: udp
-  server: 137.175.82.41
   skip-cert-verify: true
-  type: hysteria
   udp: true
-  up: 11
-- alpn:
+  alpn:
   - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: '20'
-  name: 'S4|🇺🇸US - udptoos.com #9'
-  obfs: ''
-  port: '35678'
-  protocol: ''
-  server: 204.202.24.21
-  skip-cert-verify: true
-  sni: www.bing.com
+- name: US-7
   type: hysteria
-  up: '20'
-
+  server: 137.175.82.41
+  port: 25673
+  auth-str: dongtaiwang.com
+  up: 10
+  down: 50
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-8
+  type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-9
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+  sni: www.bing.com
+- name: FR-1
+  type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+- name: FR-2
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+- name: FR-3
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  sni: bing.com
+  alpn:
+  - h3
+- name: DE-1
+  type: ss
+  server: 47.87.184.48
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+- name: DE-2
+  type: ss
+  server: 47.87.181.176
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+- name: DE-3
+  type: vless
+  server: 84.21.189.167
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  servername: de3.relaysurf.icu
+  network: xhttp
+  tls: true
+  skip-cert-verify: true
+  xhttp-opts:
+    path: /connect
+- name: NL-1
+  type: ss
+  server: a-3f5364904830.cuivert.ir
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  udp: true
+- name: JP-1
+  type: socks5
+  server: 103.248.150.66
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: JP-2
+  type: socks5
+  server: 103.248.150.50
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: JP-3
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  udp: true
+  username: x0dM1dTw
+  password: ZWCdC3C1
+- name: JP-4
+  type: socks5
+  server: 103.248.150.238
+  port: 42000
+  udp: true
+  username: tB4vN7qP
+  password: J5rM2xL9
+- name: SG-1
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  udp: true
+  username: usereb7d
+  password: c0a34a
+- name: TH-1
+  type: socks5
+  server: 103.14.164.202
+  port: 42000
+  udp: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: TH-2
+  type: socks5
+  server: 151.246.108.69
+  port: 42000
+  udp: true
+  username: h87527jJ
+  password: fAgE2jqK
+- name: TH-3
+  type: socks5
+  server: 87.81.71.89
+  port: 42000
+  udp: true
+  username: user9353
+  password: KsIJdV2U
+- name: TH-4
+  type: socks5
+  server: 131.143.142.68
+  port: 62000
+  udp: true
+  username: 91X6zEp7
+  password: 4bnDELxq
+- name: IN-1
+  type: socks5
+  server: 202.160.174.83
+  port: 1080
+  udp: true
+- name: KR-1
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+  udp: true
+- name: CA-1
+  type: socks5
+  server: 70.38.101.182
+  port: 40000
+  udp: true
 proxy-groups:
-  - name: PROXY
-    type: url-test
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 120
-    proxies:
-      - 'S4|🇺🇸US - udptoos.com'
-      - 'S4|🇺🇸US - udptoos.com #2'
-      - 'S4|🇺🇸US - udptoos.com #3'
-      - 'S4|🇺🇸US - udptoos.com #4'
-      - 'S4|🇺🇸US - udptoos.com #5'
-      - 'S4|🇺🇸US - udptoos.com #6'
-      - 'S4|🇺🇸US - udptoos.com #7'
-      - 'S4|🇺🇸US - udptoos.com #8'
-      - 'S4|🇺🇸US - udptoos.com #9'
-
+- name: US
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - US-2
+  - US-3
+  - US-4
+  - US-5
+  - US-6
+  - US-7
+  - US-8
+  - US-9
+- name: FR
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - FR-1
+  - FR-2
+  - FR-3
+- name: DE
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - DE-1
+  - DE-2
+  - DE-3
+- name: NL
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - NL-1
+- name: JP
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - JP-1
+  - JP-2
+  - JP-3
+  - JP-4
+- name: SG
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - SG-1
+- name: TH
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - TH-1
+  - TH-2
+  - TH-3
+  - TH-4
+- name: IN
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - IN-1
+- name: KR
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - KR-1
+- name: CA
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - CA-1
+- name: AUTO
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  proxies:
+  - US
+  - FR
+  - DE
+  - NL
+  - JP
+  - SG
+  - TH
+  - IN
+  - KR
+  - CA
+- name: PROXY
+  type: select
+  proxies:
+  - AUTO
+  - US
+  - FR
+  - DE
+  - NL
+  - JP
+  - SG
+  - TH
+  - IN
+  - KR
+  - CA
 rules:
-  - MATCH,PROXY
+- MATCH,PROXY
