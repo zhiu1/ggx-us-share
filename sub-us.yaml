@@ -1,0 +1,111 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: US-2
+  type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-3
+  type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-4
+  type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-5
+  type: hysteria
+  server: 137.175.82.41
+  port: 25674
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-6
+  type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-7
+  type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  auth-str: dongtaiwang.com
+  up: 10
+  down: 50
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-8
+  type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: US-9
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+  sni: www.bing.com
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - US-2
+  - US-3
+  - US-4
+  - US-5
+  - US-6
+  - US-7
+  - US-8
+  - US-9
+rules:
+- MATCH,PROXY
