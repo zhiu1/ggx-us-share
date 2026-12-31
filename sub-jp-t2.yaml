@@ -1,0 +1,73 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - localhost.ptlogin2.qq.com
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+proxies:
+- name: xQ-JP-1
+  type: socks5
+  server: 103.248.150.66
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: xQ-JP-2
+  type: socks5
+  server: 103.248.150.50
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: xQ-JP-3
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  udp: true
+  username: x0dM1dTw
+  password: ZWCdC3C1
+- name: xQ-JP-4
+  type: socks5
+  server: 103.248.150.238
+  port: 42000
+  udp: true
+  username: tB4vN7qP
+  password: J5rM2xL9
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 20
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  max-failed-times: 2
+  proxies:
+  - xQ-JP-1
+  - xQ-JP-2
+  - xQ-JP-3
+  - xQ-JP-4
+rules:
+- MATCH,PROXY

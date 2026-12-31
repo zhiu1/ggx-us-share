@@ -1,0 +1,156 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - localhost.ptlogin2.qq.com
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+proxies:
+- name: xQ-US-2
+  type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-3
+  type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-4
+  type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-5
+  type: hysteria
+  server: 137.175.82.41
+  port: 25674
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-6
+  type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-7
+  type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  auth-str: dongtaiwang.com
+  up: 10
+  down: 50
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-8
+  type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+- name: xQ-US-9
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  udp: true
+  alpn:
+  - h3
+  sni: www.bing.com
+proxy-groups:
+- name: PROXY
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 10
+  timeout: 2500
+  lazy: false
+  proxies:
+  - US-HIGH
+  - US-LOW
+- name: US-HIGH
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 10
+  timeout: 2500
+  tolerance: 15
+  lazy: false
+  max-failed-times: 2
+  proxies:
+  - xQ-US-2
+  - xQ-US-3
+  - xQ-US-6
+  - xQ-US-7
+  - xQ-US-8
+- name: US-LOW
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 10
+  timeout: 2500
+  tolerance: 15
+  lazy: false
+  max-failed-times: 2
+  proxies:
+  - xQ-US-4
+  - xQ-US-5
+  - xQ-US-9
+rules:
+- MATCH,PROXY
