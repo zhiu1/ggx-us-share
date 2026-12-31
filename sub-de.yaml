@@ -1,0 +1,42 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: DE-1
+  type: ss
+  server: 47.87.184.48
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+- name: DE-2
+  type: ss
+  server: 47.87.181.176
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+  udp: true
+- name: DE-3
+  type: vless
+  server: 84.21.189.167
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  servername: de3.relaysurf.icu
+  network: xhttp
+  tls: true
+  skip-cert-verify: true
+  xhttp-opts:
+    path: /connect
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - DE-1
+  - DE-2
+  - DE-3
+rules:
+- MATCH,PROXY

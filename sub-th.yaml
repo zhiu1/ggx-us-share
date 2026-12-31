@@ -1,0 +1,46 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: TH-1
+  type: socks5
+  server: 103.14.164.202
+  port: 42000
+  udp: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: TH-2
+  type: socks5
+  server: 151.246.108.69
+  port: 42000
+  udp: true
+  username: h87527jJ
+  password: fAgE2jqK
+- name: TH-3
+  type: socks5
+  server: 87.81.71.89
+  port: 42000
+  udp: true
+  username: user9353
+  password: KsIJdV2U
+- name: TH-4
+  type: socks5
+  server: 131.143.142.68
+  port: 62000
+  udp: true
+  username: 91X6zEp7
+  password: 4bnDELxq
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - TH-1
+  - TH-2
+  - TH-3
+  - TH-4
+rules:
+- MATCH,PROXY

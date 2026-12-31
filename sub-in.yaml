@@ -1,0 +1,20 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: IN-1
+  type: socks5
+  server: 202.160.174.83
+  port: 1080
+  udp: true
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - IN-1
+rules:
+- MATCH,PROXY

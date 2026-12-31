@@ -1,0 +1,46 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: JP-1
+  type: socks5
+  server: 103.248.150.66
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: JP-2
+  type: socks5
+  server: 103.248.150.50
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: JP-3
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  udp: true
+  username: x0dM1dTw
+  password: ZWCdC3C1
+- name: JP-4
+  type: socks5
+  server: 103.248.150.238
+  port: 42000
+  udp: true
+  username: tB4vN7qP
+  password: J5rM2xL9
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - JP-1
+  - JP-2
+  - JP-3
+  - JP-4
+rules:
+- MATCH,PROXY

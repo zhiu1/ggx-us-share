@@ -1,0 +1,22 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+proxies:
+- name: SG-1
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  udp: true
+  username: usereb7d
+  password: c0a34a
+proxy-groups:
+- name: PROXY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 100
+  proxies:
+  - SG-1
+rules:
+- MATCH,PROXY
