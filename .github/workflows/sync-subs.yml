@@ -23,5 +23,5 @@ jobs:
           git config user.name 'xq-sync-bot'
           git config user.email 'xq-sync-bot@users.noreply.github.com'
           git add sub-*.yaml sub.yaml sr-*.txt
-          git diff --cached --quiet || git commit -m 'Add three streaming speed tiers for all countries'
+          git diff --cached --quiet || git commit -m 'Add China direct split routing for smoother browsing'
           git push
